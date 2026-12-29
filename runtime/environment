@@ -1,0 +1,6 @@
+# The public adapter expects Python and model prerequisites to be supplied by its operator.
+A="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export A PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export PYTORCH_ALLOC_CONF=expandable_segments:True TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2 NUMBA_CACHE_DIR="$A/cache/numba" JOBLIB_MULTIPROCESSING=0
+cd "$A"

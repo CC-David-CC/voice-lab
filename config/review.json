@@ -1,0 +1,44 @@
+{
+ "id":"the-fold-v1",
+ "name":"The missing wall",
+ "subtitle":"One sheet of card. Two rooms. Twenty voices.",
+ "language":"English",
+ "seed":482903,
+ "width":6,
+ "chapters":[
+   {"name":"The empty table","lines":[
+     ["Victoria","Dean","Welcome the room and enjoy the challenge.","Welcome to the first review of term. The brief sounded terribly simple. Make two rooms, with just one wall.",0.6],
+     ["Lydia","Campus reporter","A live report with an unexpected gap.","I'm in the west studio, where one of our teams appears to have lost its wall. Emma, where is it?",0.22],
+     ["Emma","Student designer","A slightly embarrassed interruption.","Under your notebook, actually. Sorry, could you lift it for a second?",0.45],
+     ["Felix","Teaching assistant","Surprise as the model unfolds.","What, that little concertina of cardboard? Oh, look at that! It's opening out!",0.38],
+     ["Eleanor","Studio tutor","Bring a student down to eye level.","Now bring your eye down to the model. There. Which way would you go?",0.9],
+     ["Emma","Student designer","Think out loud, then notice the opening.","I'd go left. Hang on, was that gap there a moment ago?",1.3]
+   ]},
+   {"name":"A trick of the light","lines":[
+     ["Beatrice","Narrator","An intimate change of scale.","From above, it was a strip of folded card. Down among the tiny paper people, it became a street.",0.55],
+     ["Arthur","Historian","An old idea recognised with affection.","A very old trick, that. Think of a medieval lane. You take the first turn because you can't quite see round the second.",0.37],
+     ["Sophia","Art lecturer","Direct the lamp with delight.","Watch the light, though. Noah, tip the lamp towards me. Just a little more… there!",0.3],
+     ["Oliver","Science demonstrator","A spontaneous discovery.","Oh, that's brilliant! The wall hasn't moved an inch, but the entrance has jumped to the other side.",0.22],
+     ["Noah","Student critic","Gently challenge the claim.","Has it? Or are we just calling the brightest bit the entrance?",0.48],
+     ["Rosalind","Visiting critic","A very dry observation.","An excellent distinction. I'm afraid your rather handsome doorway is a shadow.",1.35]
+   ]},
+   {"name":"The narrowest point","lines":[
+     ["Daniel","Returning student","A practical objection with quiet humour.","I used to move pianos for a living. Before I admire a doorway, I want to know how wide it is.",0.38],
+     ["Claire","Lab instructor","Guide a careful measurement.","Let's measure the narrowest point. Straight across, please. It makes a difference if you hold the ruler at an angle.",0.54],
+     ["Emma","Student designer","Concerned about the answer.","Thirty millimetres. Is that as bad as it sounds?",0.33],
+     ["James","Maths lecturer","Give the listener the arithmetic in stages.","At one to twenty, multiply thirty by twenty. That's six hundred millimetres. Just sixty centimetres in the full size room.",0.58],
+     ["Priya","Computing lecturer","Propose a programming rule.","Let's give the digital model a rule. If the opening is too narrow for our brief, turn it red.",0.38],
+     ["Marcus","Project adviser","A business challenge for the room.","We can widen it. But we've spent every penny of our material budget. What can we change for free?",1.15],
+     ["Thomas","Workshop instructor","A measured hands-on solution.","Don't cut another piece. Turn that last fold inside out. There you are. Try the ruler again.",0.65],
+     ["Emma","Student designer","A delighted breakthrough.","Fifty! That's a whole metre! And you still can't see the second room until you turn the corner.",1.3]
+   ]},
+   {"name":"The visitor","lines":[
+     ["Miles","Documentary host","A low, suspenseful introduction.","At closing time, they tried one last experiment. They turned off the little spotlight, and asked a visitor to walk a wooden figure through the model.",0.65],
+     ["Edmund","Visitor","Take pleasure in a small surprise.","I took him round the corner. And there, tucked behind the fold, was a tiny chair. Naturally, I sat him down.",0.58],
+     ["Grace","Student mentor","Recall a worry with warmth.","Emma, remember what you said this morning? That nobody would know what to do in there?",0.5],
+     ["Emma","Student designer","Relieved and a little amused.","And to think I nearly threw that little chair away.",0.55],
+     ["Eleanor","Studio tutor","Set tomorrow's assignment.","Keep the chair. And for tomorrow, bring me a drawing of the journey he just made.",0.8],
+     ["Victoria","Dean","Close the circle.","One sheet of card. Two rooms. And a very good reason to come back tomorrow.",1.0]
+   ]}
+ ]
+}

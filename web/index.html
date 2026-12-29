@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; media-src 'self' file:; img-src data:; style-src 'self' file: 'unsafe-inline'; base-uri 'none'">
+  <title>Voice Lab · Audiobook Production Studio</title>
+  <link rel="stylesheet" href="Library/room.css">
+</head>
+<body>
+<header><div class="frame top">
+  <div class="brand"><svg width="37" height="36" viewBox="0 0 37 36" fill="none" aria-hidden="true"><path d="M3 16v5M9 10v16m6-22v28m6-21v14m6-18v22m6-15v8" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>Voice Lab</div>
+  <nav aria-label="Views"><button data-page="story" aria-pressed="true">Scene</button><button data-page="room">Listen</button><button data-page="cast">Cast</button><button data-page="timing">Timing</button><button data-page="grid">Coverage</button><button data-page="notes">Notes</button></nav>
+  <div class="actions"><a href="Art.html">Illustrate</a><a class="write" href="Author.html">Write &amp; cast</a><button id="restore">Import</button><input type="file" accept=".json" id="upload" hidden><button id="export" class="ink">Export reviews</button></div>
+</div></header>
+<main class="frame">
+  <div class="intro">
+    <div><div class="eyebrow">University auditions &nbsp; / &nbsp; Pilot 01</div><h1 id="title">The missing wall</h1></div>
+    <div class="totals"><div id="count"></div><progress id="progress" value="0" max="280"></progress><div class="dim" id="saveStatus" role="status"></div></div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <section id="story">
+    <div class="stage">
+      <article id="booth">
+        <div class="row"><span id="chapter" class="eyebrow"></span><span id="lineCount"></span></div>
+        <div class="live"><div class="who"><strong id="who"></strong><span id="job"></span></div><blockquote id="speech" aria-live="polite"></blockquote></div>
+        <div class="castChoice"><label for="casting" id="castingLabel">Casting note</label><select id="casting" aria-describedby="castingLabel"><option value="">Unrated</option><option value="keep">Keep this take</option><option value="retake">Keep voice, try another take</option><option value="recast">Try another voice</option></select></div>
+        <div class="transport">
+          <input type="range" min="0" max="161" value="0" step="0.01" aria-label="Play position" id="seek">
+          <div class="row"><span id="clock">0:00</span><span id="length"></span></div>
+          <div class="controls"><button id="playScene">Play scene</button><button id="lineOnly">Replay line</button><button id="restart">Start over</button></div>
+        </div>
+        <audio id="performance" src="Audio/performance.wav" preload="metadata"></audio>
+      </article>
+      <section class="card transcript">
+        <div class="row"><h2>Script</h2><label class="check"><input type="checkbox" id="follow" checked> Follow</label></div>
+        <p class="dim">Select any line to play from there.</p><div id="transcript"></div>
+      </section>
+    </div>
+    <div class="afterStage">
+      <section class="card"><div class="eyebrow">Next listen</div><h2>Who fits the part?</h2><p>Compare two readings of the same teaching task. The short tour samples eight roles.</p><button class="green" id="tour">Open short tour</button></section>
+      <section class="card"><div class="eyebrow">Teaching demo</div><h2>Leave room to think</h2><p>Try a half second and three seconds between questions. The words stay exactly the same.</p><button id="openTiming">Try a pause</button></section>
+      <section class="card"><div class="eyebrow">Take it with you</div><h2>Keep the scene</h2><p>Original dialogue with synthetic actors. Listen offline or read along at your own pace.</p><p><a href="Performance.mp3" download>MP3</a> &nbsp; <a href="Transcript.txt">Transcript</a> &nbsp; <a href="Performance.vtt" download>Captions</a></p></section>
+    </div>
+  </section>
+  <section id="timing" hidden>
+    <article class="card timing-card">
+      <div class="row"><h2>Give the learner time to answer</h2><select id="timerActor" aria-label="Voice for timing"></select></div>
+      <div class="questionPair"><p>What changes if we narrow the opening?</p><div><span id="breakLabel">Your pause</span></div><p>And who might find it harder to enter?</p></div>
+      <div class="controls"><button id="shortGap" class="green">Play with 0.5 s</button><button class="green" id="longGap">Play with 3 s</button><button id="natural">Hear the unsplit take</button></div>
+      <p class="warning" id="timingWarning" hidden></p>
+      <hr><h2>Only the gap changes</h2>
+      <p>These two versions use identical recordings of the questions. We removed quiet edges at the join and inserted either 12,000 or 72,000 silent samples at 24 kHz. The surrounding speech can have natural quiet of its own.</p>
+      <p>The unsplit take is a separate reading. Across the twenty voices its longest measured internal quiet interval never exceeded 0.86 seconds. For a timed exercise, put the wait in the script. A question mark cannot guarantee thinking time.</p>
+      <p><a href="Evidence/timing.csv">Timing and transcript checks</a></p>
+    </article>
+  </section>
+  <section id="room" hidden>
+    <div class="rail">
+      <aside class="card picker">
+        <label class="small" for="actor">Voice</label><select id="actor"></select>
+        <div class="person"><b id="badge"></b><div><strong id="role"></strong><div id="status"></div></div></div>
+        <button id="anchor" class="wide">Play common line</button>
+        <p id="reference" class="dim"></p>
+        <hr>
+        <label class="small" for="mode">Teaching task</label><select id="mode"></select>
+        <div class="brief"><div class="eyebrow">Listen for</div><p id="question"></p></div>
+        <label for="queue" class="small">Review queue</label><select id="queue"></select>
+        <div class="arrows"><button id="prev" title="Previous pair">Back</button><button id="next" class="green">Next pair</button></div>
+        <div class="dim" id="place"></div>
+      </aside>
+      <div class="listening">
+        <article class="card sheet">
+          <div class="row"><div class="eyebrow" id="topic"></div><button id="showText" class="link">Hide words</button></div>
+          <div id="words"><code id="formula"></code><p id="quote"></p></div>
+          <div id="silent" hidden>Text hidden. Listen for the words before revealing them.</div>
+          <div id="players"></div>
+          <div class="controls"><button class="green" id="both">Play both</button><button id="repeat">Neutral repeat</button><button id="reveal" class="link">Reveal takes</button></div>
+          <div id="information" hidden></div>
+        </article>
+        <section class="card vote">
+          <div class="row"><h2>Which take fits the lesson?</h2><button class="link" id="undo">Clear rating</button></div>
+          <div id="choices" class="buttons" role="group" aria-label="Preferred delivery">
+            <button data-vote="A">Take A</button><button data-vote="B">Take B</button><button data-vote="both">Both work</button><button data-vote="neither">Neither</button>
+          </div>
+          <div class="row feedback"><label for="identity" class="small">Same voice as the common line?</label><select id="identity"><option value="unchecked">Not checked</option><option value="yes">Yes</option><option value="unsure">Unsure</option><option value="no">No</option></select>
+          <label class="check"><input type="checkbox" id="mistake"> Word error</label></div>
+          <label for="detail" class="sr">Comments on this pair</label><textarea id="detail" rows="2" maxlength="1500" placeholder="Notes on pacing, pronunciation or a change of voice…"></textarea>
+          <div class="row"><span id="history" class="dim"></span><button id="unrated" class="link">Next unrated</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="cast" hidden></section>
+  <section id="grid" hidden></section>
+  <section id="notes" hidden></section>
+  <footer><div>Synthetic English voices &nbsp; / &nbsp; Private listening study</div><div>Escape stops audio. Export reviews to keep a portable copy.</div></footer>
+</main>
+<div id="now" role="status" hidden><div id="what"></div><button id="stop">Stop</button></div>
+<audio id="audio" preload="none"></audio>
+<script src="Library/pilot.js"></script><script src="Library/room.js"></script></body>
+</html>

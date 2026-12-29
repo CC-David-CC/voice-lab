@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; media-src 'self' file: data:; object-src 'none'; base-uri 'none'">
+<meta name="passages" content="NO_PASSAGES">
+<meta name="engine" content="OFFLINE_TOKEN">
+<title>Voice Lab · Write and cast</title><link rel="stylesheet" href="Library/room.css"><link rel="stylesheet" href="Library/author.css"></head>
+<body><header><div class="frame top"><div class="brand">Voice Lab</div><a id="back" href="Start%20Here.html" hidden>Listening room</a><a href="Art.html">Illustrate</a><a href="Studio.html">Studio plan</a>
+<div class="actions"><button id="import">Open book</button><input hidden type="file" id="source" accept=".txt,.md,.markdown,.json"><button id="save" class="green">Save book</button></div></div></header>
+<main class="frame">
+<div class="intro"><div><div class="eyebrow">Audiobook production studio &nbsp; / &nbsp; Story</div><h1>Write and cast</h1></div><span id="state" role="status">New book · no voices required</span></div>
+<div id="error" hidden role="alert"></div>
+<div class="writing">
+ <section class="card paper"><label class="eyebrow" for="title">Manuscript</label>
+ <input id="title" maxlength="200" value="Untitled book" aria-label="Book title">
+ <textarea rows="14" id="manuscript" spellcheck="true" aria-label="Manuscript" placeholder="Start a new book, paste a passage or open a text or Markdown file. Separate speaking parts with a blank line."></textarea>
+ <div class="row"><span class="dim" id="count">0 words</span><button class="link" id="sample">Try a short scene</button><button id="exportText">Save text</button></div>
+ <hr><h2>Who speaks?</h2>
+ <p class="dim">Leave passages open or assign a role. Split dialogue with a blank line. Use View at line to inspect character changes. Check the speaker again after rewriting a passage. A voice can be chosen later.</p>
+ <div id="passages"></div>
+ <section id="passageBooth" class="brief" hidden>
+ <div class="eyebrow">Read one passage</div><p id="passageTitle"></p>
+ <button id="readLine" class="green">Generate reading</button>
+ <p class="dim" id="readHint">Only this passage and its catalog voice go to the configured speech worker. Up to 55 words and 360 characters per preview. Check the whole reading by ear.</p>
+ <p id="readStatus" role="status"></p>
+ <audio id="reading" controls hidden></audio><a id="saveReading" hidden>Save reading as WAV</a></section><div class="row"><button id="previous">Previous</button><span id="page" class="dim"></span><button id="next">Next</button></div>
+ <hr><div class="eyebrow">Character development</div>
+ <h2 id="character"></h2>
+ <div class="row"><label for="line">View at line</label><input type="number" id="line" min="1" value="1">
+ <button id="jump">Go to line</button></div>
+ <p id="lineText" class="quote"></p><div class="arc" aria-live="polite" id="resolved"></div>
+ <div id="changes"></div>
+ <button id="change" class="green wide">Add change from this line</button>
+ <p class="dim">Change only what matters. The rest carries forward. The character can change during another speaker’s line.</p>
+ <fieldset id="changeEditor" hidden>
+ <legend id="changeTitle"></legend>
+ <label for="delta-description">Character</label><textarea id="delta-description" rows="2" maxlength="4000"></textarea>
+ <label for="delta-appearance">Appearance</label><textarea id="delta-appearance" rows="2" maxlength="2000"></textarea>
+ <label for="delta-direction">Delivery</label><textarea id="delta-direction" rows="2" maxlength="2000"></textarea>
+ <label for="delta-voice">Voice from here</label><select id="delta-voice"></select>
+ <div class="row"><button id="apply" class="green">Keep change</button><button id="cancel">Cancel</button></div>
+ </fieldset>
+ <p class="dim" id="impact"></p>
+ </section>
+ <aside class="card">
+ <h2>Cast a role</h2>
+ <p>A role belongs to the book. Its voice can change without editing the words.</p>
+ <div class="add"><input id="newRole" placeholder="Character or narrator name" maxlength="65" aria-label="New role"><button id="add">Add role</button></div>
+ <label for="role" class="small">Book role</label><select id="role"></select>
+ <label for="actor" class="small">Voice</label><select id="actor"></select>
+ <div id="actorInfo" class="brief"></div>
+ <section id="design" hidden>
+  <label for="brief" class="small">Describe an original synthetic voice</label>
+  <textarea id="brief" maxlength="600" rows="5" placeholder="A reflective adult storyteller. Warm low register, measured rhythm, dry humour and clear consonants."></textarea>
+  <p class="dim">Describe the sound and performance. Use an original character. This is a request, so listen before casting.</p>
+  <button id="generate" class="green wide">Generate audition</button><p id="availability" class="dim"></p>
+  <div id="voiceResult" hidden><audio id="custom" controls></audio><div class="row"><button id="use">Use this audition</button><button id="downloadVoice">Save voice</button></div></div>
+  <p role="status" id="message"></p>
+ </section>
+ <div class="controls"><button id="openVoice" class="link">Import a saved audition</button><input type="file" accept=".json" id="voiceFile" hidden></div>
+ <hr><h2>Character at the beginning</h2>
+ <label for="description" class="small">Who are they?</label>
+ <textarea id="description" maxlength="4000" rows="3" placeholder="What do they want? What are they keeping to themselves?"></textarea>
+ <label for="appearance" class="small">Visual details</label>
+ <textarea id="appearance" maxlength="2000" rows="2" placeholder="Silhouette, clothes and distinguishing details"></textarea>
+ <label for="direction" class="small">How should the part sound?</label>
+ <textarea id="direction" maxlength="2000" rows="2" placeholder="Pace, emotion, pronunciation"></textarea>
+ <hr><h2>Production notes</h2>
+ <textarea id="notes" aria-label="Production notes" rows="3" maxlength="8000" placeholder="Pronunciations, relationships, scene directions…"></textarea>
+ <p class="dim">This pilot saves a local project file. It leaves the original book untouched. Use Save book before closing. Generating a reading sends only the selected passage and its catalog voice to the speech worker.</p>
+ <hr><h2>Continue a series</h2>
+ <p id="volume" class="dim"></p><button id="sequel">New book with this cast</button>
+ <p class="dim">Carry forward each character’s final description, appearance, delivery and voice. Paste the next manuscript into the blank volume to keep the cast. Open book loads a separate project. Past volumes stay independent.</p>
+ </aside>
+</div><footer><span>Open text, Markdown or a Voice Lab project. ProseCraft’s Export Markdown provides a text handoff.</span><span>Private draft · no autosave</span></footer>
+</main><script src="Library/actors.js"></script><script src="Library/author.js"></script>
+</body></html>

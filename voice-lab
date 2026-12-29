@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Voice Lab command line. The default opens a local writing and casting workspace."""
+import sys,os,argparse,json,webbrowser
+from pathlib import Path
+sys.dont_write_bytecode=True
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'tools'))
+from spec import build,load,require,words
+from author import author
+def main():
+    os.umask(0o077)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('command',choices=['start','serve','author','list','plan','study','timeline','reviews','bundle','check'],nargs='?',default='start')
+    p.add_argument('files',type=Path,nargs='*')
+    p.add_argument('--edition',type=Path,default=ROOT/'Edition')
+    p.add_argument('--pilot',type=Path,default=ROOT/'pilot')
+    p.add_argument('--engine',type=Path,help='Operator-supplied private renderer settings')
+    p.add_argument('--illustrator',type=Path,help='Private artwork model settings')
+    p.add_argument('--db',type=Path,help='Private SQLite continuity index, default in memory')
+    p.add_argument('--at',type=int,help='View all characters at this passage number, starting at 1')
+    a=p.parse_args()
+    if a.command=='timeline':
+        from story import show
+        show(a.files,a.db,a.at)
+        return
+    if a.command=='list':
+        for v in build(ROOT/'config')['cast']:print(f"{v['id']:12} {v['status']:12} {v['role']}")
+        return
+    if a.command=='plan':
+        q=build(ROOT/'config')
+        print(len(q['cast']),'voices,',len(q['course']['tests']),'tasks,',sum(len(b['voices']) for b in q['batches']),'planned takes')
+        for t in q['course']['tests']:print(f"{t['id']:14} {t['listen']}")
+        return
+    if a.command=='bundle':
+        from bundle import package
+        package(a.pilot,a.edition)
+        return
+    if a.command=='check':
+        from verify import verify
+        verify(a.edition)
+        return
+    if a.command=='reviews':
+        from reviews import summary
+        print(json.dumps(summary(a.edition,a.files),indent=2))
+        return
+    private=a.edition/'Start Here.html'
+    if a.command=='study':
+        if not private.is_file():raise SystemExit('The listening study requires separate audio and evidence.')
+        webbrowser.open(private.resolve().as_uri())
+        return
+    d=a.edition if private.is_file() else ROOT/'Workspace'
+    if d==ROOT/'Workspace':author(d)
+    if a.command=='author':
+        print((d/'Author.html').resolve())
+        return
+    from serve import main as run
+    cfg=Path(os.environ.get('XDG_CONFIG_HOME',Path.home()/'.config'))/'voice-lab/engine.json'
+    art=cfg.with_name('illustrator.json')
+    run(d,a.engine or (cfg if cfg.is_file() else None),open_page=a.command=='start',
+        illustrator=a.illustrator or (art if art.is_file() else None))
+if __name__=='__main__':main()

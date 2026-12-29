@@ -1,0 +1,108 @@
+{
+  "schema": 1, "id": "studio-en-v1", "language": "English",
+  "common": "From the courtyard, the wall looks solid. Walk closer, and a narrow opening comes into view.",
+  "seed": 261229, "width": 10,
+  "tests": [
+    {
+      "id":"lecture", "name":"Lecture", "topic":"Space and light",
+      "plain":"A partition changes where we walk, what we see and how light reaches the floor.",
+      "phrased":"A partition changes where we walk… what we see… and how light reaches the floor.",
+      "listen":"Can you hear three distinct ideas without losing the thread of the sentence?",
+      "critical":["walk","see","light"]
+    },
+    {
+      "id":"tutor", "name":"Personal tutor", "topic":"Reading a plan",
+      "plain":"Try tracing the path again, and this time, stop where you first see the window.",
+      "phrased":"Try tracing the path again. And this time… stop where you first see the window.",
+      "listen":"Does the speaker sound like a patient partner giving one learner time to look?",
+      "critical":["again","stop","window"]
+    },
+    {
+      "id":"beginner", "name":"Beginner", "topic":"Plans and sections",
+      "plain":"A plan is a view from above, and a section shows what you would see inside.",
+      "phrased":"A plan is a view from above. And a section shows what you would see inside.",
+      "listen":"Are the two new terms easy to distinguish on first hearing?",
+      "critical":["plan","above","section","inside"]
+    },
+    {
+      "id":"advanced", "name":"Advanced", "topic":"Structural behaviour",
+      "plain":"Hold the span constant. Vary the cross section. Then compare stiffness under the same load.",
+      "phrased":"Hold the span constant, vary the cross section, then compare stiffness under the same load.",
+      "listen":"Does the faster sequence keep the conditions and the comparison clear?",
+      "critical":["span","constant","stiffness","same"]
+    },
+    {
+      "id":"demo", "name":"Demonstration", "topic":"A paper model",
+      "plain":"Fold the card along the line, stand it upright, then turn it towards the light.",
+      "phrased":"Fold the card along the line. Stand it upright. Then… turn it towards the light.",
+      "listen":"Do the pauses give a learner time to follow the three actions?",
+      "critical":["fold","upright","turn"]
+    },
+    {
+      "id":"math", "name":"Mathematics", "topic":"Architectural scale",
+      "display":"At 1:20, 3 m becomes 150 mm on the drawing.",
+      "plain":"At a scale of one to twenty, represent three metres with one hundred and fifty millimetres on the drawing.",
+      "phrased":"At a scale of one to twenty… represent three metres with one hundred and fifty millimetres on the drawing.",
+      "listen":"Could you reconstruct the ratio, both quantities and both units exactly?",
+      "critical":["one to twenty","three metres","one hundred and fifty millimetres"]
+    },
+    {
+      "id":"code", "name":"Programming", "topic":"Python assignment",
+      "display":"wall_height = 2.5",
+      "plain":"Type wall underscore height, equals two point five, then press enter.",
+      "phrased":"Type wall underscore height. Equals… two point five. Then press enter.",
+      "listen":"Could someone type the identifier, assignment and decimal correctly without a screen?",
+      "critical":["wall underscore height","equals","two point five","enter"]
+    },
+    {
+      "id":"socratic", "name":"Socratic", "topic":"Thresholds",
+      "plain":"What changes if we narrow the opening, and who might find it harder to enter?",
+      "phrased":"What changes if we narrow the opening? And who might find it harder to enter?",
+      "listen":"Does each question invite an answer? A real thinking interval would need separate timing.",
+      "critical":["narrow","who","harder"]
+    },
+    {
+      "id":"seminar", "name":"Seminar", "topic":"Peer discussion",
+      "plain":"I see your point about privacy, but what happens to the view from the stairs?",
+      "phrased":"I see your point about privacy. But… what happens to the view from the stairs?",
+      "listen":"Does this sound like a respectful response to another person? Listen for the handoff.",
+      "critical":["privacy","view","stairs"]
+    },
+    {
+      "id":"assessment", "name":"Assessment", "topic":"Choosing a drawing",
+      "plain":"Which drawing shows the height of the opening, the plan or the elevation?",
+      "phrased":"Which drawing shows the height of the opening? The plan, or the elevation?",
+      "listen":"Are both options equally distinct? Reject a take if its emphasis suggests the answer.",
+      "critical":["height","plan","elevation"]
+    },
+    {
+      "id":"feedback", "name":"Feedback", "topic":"A studio critique",
+      "plain":"Your sketch captures the rhythm of the ribs, so now show how the corners meet.",
+      "phrased":"Your sketch captures the rhythm of the ribs. So now… show how the corners meet.",
+      "listen":"Can you hear both specific praise and an actionable next step, without condescension?",
+      "critical":["rhythm","ribs","corners"]
+    },
+    {
+      "id":"documentary", "name":"Documentary", "topic":"Watching a shadow",
+      "plain":"By noon the shadow had crossed the courtyard and a second doorway appeared in the light.",
+      "phrased":"By noon, the shadow had crossed the courtyard… and a second doorway appeared in the light.",
+      "listen":"Does the discovery land naturally, without melodrama or losing the last words?",
+      "critical":["noon","shadow","second","light"]
+    },
+    {
+      "id":"focus", "name":"Meditation and focus", "topic":"Observation exercise",
+      "plain":"Let your eyes rest on one edge of the model and slowly follow the shadow.",
+      "phrased":"Let your eyes rest on one edge of the model… and slowly, follow the shadow.",
+      "listen":"Does the pace support quiet observation while each word stays audible?",
+      "critical":["edge","slowly","shadow"]
+    },
+    {
+      "id":"access", "name":"Accessibility", "topic":"A diagram in words",
+      "display":"The plan has two openings. Left = entry. Right = garden.",
+      "plain":"There are two openings, the entrance on the left and the garden door on the right.",
+      "phrased":"There are two openings. The entrance, on the left. And the garden door, on the right.",
+      "listen":"With eyes closed, can you locate both doors? This tests clarity only, not accessibility compliance.",
+      "critical":["two","entrance","left","garden","right"]
+    }
+  ]
+}

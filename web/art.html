@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="engine" content="OFFLINE_TOKEN">
+<title>Voice Lab · Illustration desk</title><link rel="stylesheet" href="Library/room.css"><link rel="stylesheet" href="Library/art.css"></head>
+<body>
+<header><div class="frame top"><div class="brand">Voice Lab</div><a href="Author.html">Write &amp; cast</a>
+<div class="actions"><button id="load">Open artwork</button><input hidden type="file" id="source" accept=".svg,.json">
+<button id="save" class="green">Save project</button></div></div></header>
+<main class="frame"><div class="intro"><div><div class="eyebrow">Illustration &nbsp; / &nbsp; Storyboard</div><h1>A trick of the light</h1></div>
+<div id="status" role="status">Private working copy</div></div>
+<div class="desk"><div>
+<div class="card plate">
+<div class="row"><span id="artName"></span><div class="actions"><button id="undo">Undo</button><button id="redo">Redo</button></div></div>
+<div id="canvas" aria-label="Illustration canvas"></div>
+<div class="row"><p class="dim" id="details"></p><button id="export">Download SVG</button></div>
+<div class="toolbar">
+<label>Part<select id="group"></select></label><label>Shape<select id="shape"></select></label>
+<label>Color<input type="color" id="color"></label><label>Move right<input type="number" min="-960" max="960" id="x"></label>
+<label>Move down<input type="number" min="-540" max="540" id="y"></label>
+</div>
+<p class="dim">Select a shape on the canvas or in the menu. Recolor the shape or drag its entire part. Positions are in pixels.</p>
+</div>
+<section id="film" hidden class="card"><div class="eyebrow">Original cut-paper performance &nbsp; / &nbsp; 4 speaking parts</div>
+<h2>Watch the light</h2><video id="movie" controls preload="metadata" playsinline></video>
+<p>The proof uses the original drawing. Canvas edits stay in your working copy.</p>
+<a href="Illustrations/Light.anicraft" download>Download layered AniCraft project</a> · <a href="Illustrations/Light.mp4" download>Save video</a></section>
+</div>
+<aside class="card"><h2>Art direction</h2>
+<label for="style">Style</label><select id="style"></select>
+<label for="version">Version</label><select id="version"></select>
+<div class="row"><label for="instruction">Style prompt</label><button class="link" id="reset">Reset wording</button></div>
+<textarea rows="5" id="instruction" maxlength="1500"></textarea>
+<label for="brief">Scene description</label><textarea rows="7" id="brief" maxlength="5000"></textarea>
+<label class="check" id="sampleLabel" hidden><input type="checkbox" id="reference" checked> Include the cut-paper example</label>
+<details><summary>SVG requirements</summary><p class="dim" id="format"></p></details>
+<button id="copy">Copy full prompt</button>
+<button class="green" id="generate" hidden>Create alternate</button>
+<p class="dim" id="cost">Use your prompt in QCodex and open the returned SVG here. New artwork is added as a separate version.</p>
+<a id="project" hidden download>Download original AniCraft file</a>
+<hr><h2>Review</h2>
+<label for="note">Changes to make</label><textarea id="note" rows="2" maxlength="2000" placeholder="Bring the light closer to the fold…"></textarea>
+<button id="approve">Approve this drawing</button><p id="approved" class="dim"></p></aside>
+</div>
+<footer>Save the project to keep your versions, prompts and decisions. File changes stay local.</footer>
+</main><script src="Library/art-data.js"></script><script src="Library/art.js"></script></body></html>

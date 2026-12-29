@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+. ./environment
+tag=$1; kind=$2; shift 2
+[[ "$tag" =~ ^[A-Za-z0-9_-]+$ && "$kind" == gpu ]] || exit 2
+mkdir -p logs
+[[ ! -e logs/$tag.status ]] || exit 2
+lock="${VOICE_LAB_GPU_LOCK:-${XDG_RUNTIME_DIR:-$HOME/.local/state}/voice-lab/gpu-0.lock}"
+mkdir -p "$(dirname "$lock")"
+exec 9<>"$lock"
+flock -n 9 || exit 75
+apps=$(nvidia-smi -i 0 --query-compute-apps=pid --format=csv,noheader)
+[[ -z "$apps" ]] || exit 75
+export CUDA_VISIBLE_DEVICES=0
+trap 'echo $? > "logs/$tag.status"' EXIT
+python -u "$@"

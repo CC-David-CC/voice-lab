@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "brief": "A miniature architecture studio at night. A single angular strip of folded golden cardboard stands on a table. A tall red desk lamp on the right casts a triangular pool of light towards the left. A tiny dark paper person stands in front of the fold, showing scale. Inky blue room, teal tabletop, warm amber light. No words, letters or labels.",
+  "format": "Return only a complete original static SVG with viewBox=\"0 0 960 540\" and xmlns=\"http://www.w3.org/2000/svg\". Separate the background and each movable subject into named <g id=\"...\"> groups for later animation. Use only svg, g, path, polygon, polyline, ellipse, circle, rect and line. Use solid hex colors and simple presentation attributes. No style, text, filters, URLs, scripts, animation tags, code fences or explanation. Keep the SVG under 5200 characters and include the closing tag.",
+  "presets": [
+    {
+      "id": "A",
+      "name": "Plain instruction",
+      "text": "Draw this scene."
+    },
+    {
+      "id": "B",
+      "name": "SVG illustrator",
+      "text": "Work as an editorial SVG illustrator. Use a balanced composition with one focal point, confident B\u00e9zier contours and strong negative space."
+    },
+    {
+      "id": "C",
+      "name": "Cut-paper storyboard",
+      "text": "Work as a cut-paper storyboard illustrator for an audiobook. Compose the scene in large, readable, interlocking silhouettes. Make the main subject fill half the scene. Show folds through distinct planes and fine paper edges. Keep any figure clearly outlined against a contrasting surface. Leave a quiet 85-pixel strip for captions. Use deep indigo, peacock teal, vermilion, saffron and honey with cream edge highlights."
+    },
+    {
+      "id": "D",
+      "name": "Motion designer",
+      "text": "Think like a motion designer building a stage for an animated audiobook. Put the lamp on its own pivot, the light behind the folded card, and give each plane a distinct silhouette."
+    },
+    {
+      "id": "E",
+      "name": "Book visualizer",
+      "text": "Work as a book visualizer interpreting a narrated passage. Stage one memorable story beat, keep the tiny person legible and guide the eye with light."
+    },
+    {
+      "id": "F",
+      "name": "Anime artist",
+      "text": "Work as an anime artist illustrating an original quiet night scene. Use cinematic framing, crisp ink contours, clear cel-shaded planes and expressive pools of light."
+    }
+  ],
+  "defaults": [
+    "C"
+  ],
+  "referenceText": "Study this example of the desired composition and scale. Adapt its palette, clear silhouettes, folded seams and shadows to the new brief. Return the complete SVG."
+}

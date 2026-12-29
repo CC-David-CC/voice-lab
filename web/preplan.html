@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Lab · Before we plan the studio</title>
+<link rel="stylesheet" href="Library/room.css">
+<style>
+article.prose{margin:24px auto 56px;max-width:900px;padding:clamp(18px,4vw,50px)}
+h1{margin:10px 0 20px;font-size:clamp(32px,5vw,46px)}
+h2{margin-top:30px!important}ol,ul{padding-left:22px}li{margin-bottom:9px}
+th,td{font-size:14px;line-height:1.45;padding:10px;text-align:left;vertical-align:top;background:#f4f5ef}
+th{background:#dfebe5;color:#184737}header .top{min-height:60px}
+.stat{padding:16px;border-left:4px solid #a75334;background:#f8f1e9;margin:16px 0}
+@media print{header{display:none}article.prose{padding:0;margin:0;box-shadow:none;border:none}h2{break-after:avoid}table,tr{break-inside:avoid}}
+</style></head>
+<body><header><div class="frame top"><b class="brand">Voice Lab</b><a href="Start%20Here.html">Return to the listening room</a></div></header>
+<main class="frame"><article class="card prose">
+<div class="eyebrow">University auditions / Discovery study 01</div>
+<h1>Before we plan the studio</h1>
+<p><a href="Studio.html">Read the proposed audiobook production workflow</a></p>
+<p>Can we keep an actor recognizable, direct a teaching performance and correct a single sentence later? A semester needs all three. Use this private pilot to decide what to build next.</p>
+<div class="stat"><strong>Start with the story.</strong> Listen to <a href="Performance.mp3">The missing wall</a> in the Scene tab. Keep the lines that work. Mark a retake for a good voice with a weak performance. Pick another actor when the part calls for one. These decisions apply to the line you heard.</div>
+<h2>One voice library for many productions</h2>
+<p>A name is convenient for people. A stable ID and a recipe revision tell the renderer exactly which actor to use. Keep role assignments in the book or course. A student in one story can narrate a different project.</p>
+<table><tr><th>Record</th><th>Keep with it</th></tr>
+<tr><td>Actor</td><td>Stable ID, revision, reference recordings, exact text, hashes, blend, language and source. Record permission and scope before external use. Keep the written character brief separate from observed qualities.</td></tr>
+<tr><td>Role and script</td><td>Project, cast assignment, line ID, learner-facing text, spoken words, pronunciation, delivery goal, expected action and timing. Keep code and units visible in their original notation.</td></tr>
+<tr><td>Take</td><td>Actor revision, exact script, renderer and model revisions, settings, seed, batch companions and position, clean audio, transcript, checksums and measured timing.</td></tr>
+<tr><td>Edit</td><td>Selected take, trims, gain, gaps and sound treatments. Leave original speech intact. Rebuild the edit without synthesizing the scene again.</td></tr>
+<tr><td>Review</td><td>Study revision, listener, choice, content issue and notes. Link acceptance to a specific take and use. Track fixes separately from the original evidence.</td></tr></table>
+<p>Keep the first version as ordinary files and one set of commands. Build the listening room and reports from those same records. Later a shared API or QCodex tool can request the same operations. Keep the model behind an adapter so the catalog survives a change of speech engine.</p>
+<h2>What we tested</h2>
+<ul>
+<li><b>Acting.</b> Eight saved actors and twelve original synthetic candidates perform a 26-line scene. Two takes were generated per line. The final edit runs 160.59 seconds. The role notes helped write and select the performances. The model read only the words. The cast reel holds the separate common-line test.</li>
+<li><b>Delivery.</b> Twenty voices each read fourteen short teaching tasks. For each pair, the words, model, seed and batch position stayed fixed while punctuation changed. A third reading changed only the random seed from the plain version. Two common-line takes per actor brought the study to 880 clips and 76.79 minutes. The listening copies use a constant gain per clip, without speed or pitch effects.</li>
+<li><b>Clarity.</b> After ignoring case and punctuation, 760 transcripts matched the script. All 120 remaining transcripts were maths and programming clips. All 880 matched after allowing written numbers, unit spellings and equivalent notation. Automatic transcripts can hide an error. Have a learner write the line of code or calculate the scale before showing the answer.</li>
+<li><b>Timing.</b> The median longest internal quiet interval in the alternate two-question reading was 0.47 seconds across twenty voices. The maximum was 0.86. The separate Timing tab joins two fresh clips per voice using exactly 12,000 or 72,000 silent samples at 24 kHz. The speech on either side is identical across the two joins. One of the forty new transcripts read “openings” for Edmund’s “opening”. The listening check heard the singular. Leave that item open for a second ear.</li>
+</ul>
+<h2>What the measurements change</h2>
+<p>In 163 of 280 pairs, changing punctuation changed the span of speech more than one ordinary redraw did. The size and sign varied by passage. For example, the median change was +0.46 seconds for describing a diagram and −0.095 seconds for the scale calculation. Use explicit cues when a student needs time to think or act. Keep the actor’s expressiveness as a separate listening decision.</p>
+<p><strong>Keep more than one reference passage.</strong> We compared the 840 teaching takes with recordings made for each actor. The checks used the speech model’s own speaker features. Each count is the number of clips closer to another voice than to the assigned one.</p>
+<table><tr><th>Comparison material per actor</th><th>Flags in 840</th></tr>
+<tr><td>One common line</td><td>42</td></tr>
+<tr><td>Both readings of that same line averaged</td><td>42</td></tr>
+<tr><td>Three other texts, rotating in script order</td><td>6</td></tr>
+<tr><td>Five other texts, rotating in script order</td><td>4</td></tr>
+<tr><td>All thirteen other tasks, excluding this passage</td><td>0</td></tr></table>
+<p>Thirty-eight of the original flags involved Lydia’s readings. The result depends heavily on the comparison material. The original eighteen flagged pairs are available in the Check by ear queue. This exploratory comparison cannot certify identity, accent, age, acting or teaching quality. One short script per task also confounds the topic with the delivery goal.</p>
+<h2>Decisions before a production plan</h2>
+<ol>
+<li><b>Choose the first actual lesson.</b> A useful pilot is a five-minute architecture exercise on scale, a drawing and a model. Decide who the learners are, what they should be able to do afterwards and whether playback is prerecorded or live.</li>
+<li><b>Shortlist in context.</b> Start with the eight-pair tour, then listen to the flagged pairs. Ask independent listeners to review the same items in separate browser profiles. Export each review. Agree on which parts need new actors, new takes or new text. Keep audience-fit claims provisional.</li>
+<li><b>Separate performance from phrasing.</b> Record the same three unfamiliar passages in contrasting directions, with multiple seeds and randomized playback. Try a renderer with explicit style control alongside the saved-voice reader. Check that improving expression preserves identity and every word.</li>
+<li><b>Exercise difficult content.</b> Include names, ratios, negatives, decimals, abbreviations, equations, code, diagram descriptions and assessment choices. A changed value, missing negation or misleading answer cue blocks that clip. Have a subject expert check meaning and a learner perform the task.</li>
+<li><b>Check continuity and comfort.</b> Test long narration and interruptions, phone speakers, headphones, variable playback rates and captions with intended learners. Record a correction after restarting the renderer and verify that only the intended line changes. Save audio for exact playback. A seed alone does not guarantee identical synthesis.</li>
+<li><b>Check operations and permissions.</b> Restore the catalog and renderer in a clean workspace. Check permitted production uses for every model and reference, reviewer privacy, storage, GPU availability, latency and cost per finished minute. The pilot used one RTX PRO 6000. It did not test other hardware or concurrent classes.</li>
+</ol>
+<p><strong>Decision point.</strong> Write the production plan once we can show one approved lesson, an independently reviewed casting list, a corrected and reassembled scene, a recovery test and measured operating costs. If listeners cannot tell two delivery settings apart, consolidate them or change how direction is applied.</p>
+<p><a href="Evidence/catalog.json">Voice catalog</a> · <a href="Evidence/delivery-tests.json">Scripts</a> · <a href="Evidence/summary.json">Measurements</a> · <a href="Evidence/sensitivity.json">Comparison checks</a> · <a href="Evidence/timing.csv">Timing</a> · <a href="Evidence/scene-lines.csv">Scene edits</a></p>
+</article></main></body></html>

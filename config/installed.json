@@ -1,0 +1,68 @@
+{
+  "title": "The Reading Room",
+  "voices": [
+    {
+      "id": "Eleanor",
+      "reference": "K4",
+      "tone": "R09",
+      "blend": 0.68,
+      "role": "Precise architecture tutor"
+    },
+    {
+      "id": "Beatrice",
+      "reference": "K6",
+      "tone": "B2",
+      "blend": 0.84,
+      "role": "Warm literary reader"
+    },
+    {
+      "id": "Lydia",
+      "reference": "K5",
+      "tone": "C2",
+      "blend": 0.6,
+      "role": "Brisk, clear correspondent"
+    },
+    {
+      "id": "Arthur",
+      "reference": "P1",
+      "role": "Contemplative English historian",
+      "tone": "AR3",
+      "blend": 0.53
+    },
+    {
+      "id": "Edmund",
+      "reference": "P10",
+      "role": "Low, intimate English storyteller",
+      "tone": "ED1",
+      "blend": 1
+    },
+    {
+      "id": "Felix",
+      "reference": "P11",
+      "role": "Quick, curious English adventurer",
+      "tone": "FX1",
+      "blend": 0.32
+    },
+    {
+      "id": "Miles",
+      "reference": "ED1",
+      "role": "Deep American mystery narrator"
+    },
+    {
+      "id": "Rosalind",
+      "reference": "P14",
+      "role": "Measured English character voice",
+      "tone": "RO3",
+      "blend": 0.73
+    }
+  ],
+  "settings": {
+    "temperature": 0.73,
+    "top_k": 45,
+    "top_p": 0.97,
+    "subtalker_temperature": 0.77,
+    "subtalker_top_p": 0.98,
+    "repetition_penalty": 1.06,
+    "non_streaming_mode": true
+  }
+}

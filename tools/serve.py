@@ -27,9 +27,8 @@ def try_voice(cfg,brief,actor=None):
     if not data.startswith(b'RIFF') or len(data)>2200000 or hashlib.sha256(data).hexdigest()!=a['sha256']:raise ValueError()
     return dict(schema=1,seed=seed,brief=brief,**a)
 
-def make_server(d,cfg=None,artist=None):
+def make_server(d,cfg=None,artist=None,*,port=0):
     root=Path(d).resolve()
-    start='Start Here.html' if (root/'Start Here.html').is_file() else 'Author.html'
     token=secrets.token_urlsafe(24) if cfg or artist else ''
     lock=threading.Lock()
     files={p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file() and
@@ -51,9 +50,12 @@ def make_server(d,cfg=None,artist=None):
             self.end_headers()
             try:self.wfile.write(body)
             except (BrokenPipeError,ConnectionResetError):pass
+        def local_host(self):
+            hosts=self.headers.get_all('Host',[])
+            return hosts[0] if len(hosts)==1 and hosts[0] in self.server.local_hosts else None
         def do_GET(self):
-            if self.headers.get('Host')!=self.server.authority:return self.send_error(403)
-            name=unquote(urlsplit(self.path).path[1:]) or start
+            if not self.local_host():return self.send_error(403)
+            name=unquote(urlsplit(self.path).path[1:]) or 'Author.html'
             p=files.get(name)
             if not p or p.resolve()!=p:return self.send_error(404)
             body=p.read_bytes()
@@ -64,7 +66,10 @@ def make_server(d,cfg=None,artist=None):
         def do_POST(self):
             illustrate=self.path=='/illustrate' and bool(artist)
             passage=self.path=='/passage' and cfg and cfg.get('passage_runtime')
-            if not (illustrate or passage or (cfg and self.path=='/audition')) or self.headers.get('Host')!=self.server.authority or self.headers.get('Origin')!='http://'+self.server.authority or not secrets.compare_digest(self.headers.get('X-Voice-Lab','').encode(),token.encode()):
+            authority=self.local_host()
+            if (not authority or not (illustrate or passage or (cfg and self.path=='/audition'))
+                    or self.headers.get_all('Origin',[])!=['http://'+authority]
+                    or not secrets.compare_digest(self.headers.get('X-Voice-Lab','').encode(),token.encode())):
                 return self.send_error(403)
             if self.headers.get('Content-Type')!='application/json':return self.send_error(415)
             try:
@@ -92,14 +97,16 @@ def make_server(d,cfg=None,artist=None):
             except BlockingIOError:self.send_error(409)
             except Exception:self.send_error(503)
             finally:lock.release()
-    srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
-    srv.authority='127.0.0.1:'+str(srv.server_port)
+    srv=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    suffix='' if srv.server_port==80 else ':'+str(srv.server_port)
+    srv.authority='127.0.0.1'+suffix
+    srv.local_hosts=(srv.authority,'localhost'+suffix)
     return srv
 
-def main(d,settings=None,open_page=False,illustrator=None):
+def main(d,settings=None,open_page=False,illustrator=None,*,port=0):
     cfg=json.loads(Path(settings).read_text()) if settings else None
     artist=json.loads(Path(illustrator).read_text()) if illustrator else None
-    with make_server(d,cfg,artist) as srv:
+    with make_server(d,cfg,artist,port=port) as srv:
         url='http://'+srv.authority+'/Author.html'
         print('Voice Lab',url,'·','engine configured' if cfg else 'writing only','· Ctrl+C to close',flush=True)
         if open_page:webbrowser.open(url)

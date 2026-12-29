@@ -12,6 +12,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=['start','serve','author','list','plan','study','timeline','reviews','bundle','check'],nargs='?',default='start')
     p.add_argument('files',type=Path,nargs='*')
+    p.add_argument('--port',type=int,default=0,help='Loopback port for start or serve (default: a free port)')
     p.add_argument('--edition',type=Path,default=ROOT/'Edition')
     p.add_argument('--pilot',type=Path,default=ROOT/'pilot')
     p.add_argument('--engine',type=Path,help='Operator-supplied private renderer settings')
@@ -19,6 +20,8 @@ def main():
     p.add_argument('--db',type=Path,help='Private SQLite continuity index, default in memory')
     p.add_argument('--at',type=int,help='View all characters at this passage number, starting at 1')
     a=p.parse_args()
+    if not 0<=a.port<=65535 or (a.port and a.command not in ('start','serve')):
+        p.error('Use --port 0 through 65535 with start or serve')
     if a.command=='timeline':
         from story import show
         show(a.files,a.db,a.at)
@@ -56,6 +59,6 @@ def main():
     from serve import main as run
     cfg=Path(os.environ.get('XDG_CONFIG_HOME',Path.home()/'.config'))/'voice-lab/engine.json'
     art=cfg.with_name('illustrator.json')
-    run(d,a.engine or (cfg if cfg.is_file() else None),open_page=a.command=='start',
+    run(d,a.engine or (cfg if cfg.is_file() else None),open_page=a.command=='start',port=a.port,
         illustrator=a.illustrator or (art if art.is_file() else None))
 if __name__=='__main__':main()

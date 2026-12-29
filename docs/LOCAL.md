@@ -2,7 +2,7 @@
 
 ## Optional live controls
 
-The foreground service listens on 127.0.0.1. Configuration comes from the operator. Use the directory `$XDG_CONFIG_HOME/voice-lab` or its fallback `~/.config/voice-lab`. Keep it private. Use `./voice-lab serve` to print the local URL without opening a browser.
+The foreground service listens on 127.0.0.1. Configuration comes from the operator. Use the directory `$XDG_CONFIG_HOME/voice-lab` or its fallback `~/.config/voice-lab`. Keep it private. Use `./voice-lab serve` to print the local URL without opening a browser. For a repeatable address, run `./voice-lab serve --port 8765` and open [Write and cast](http://localhost:8765/). The service accepts only localhost and 127.0.0.1 on the selected port. Generation requests must come from the same origin. Keep the process running while editing. The media edition also offers [the listening room](http://localhost:8765/Start%20Here.html).
 
 **Voice audition.** Put the absolute path to a prepared speech runtime in `engine.json` under the key `runtime`. For an SSH worker add `host` and, if needed, `identity` and `known_hosts` pointing to existing local SSH files. Alternatively pass `--engine FILE`. Only an explicit Generate audition request sends the voice description and a fresh seed to that worker. The worker speaks a fixed, original English sentence. It creates a temporary audition and returns its audio. A saved audition includes the generated WAV, brief and model information. Keep these private.
 
